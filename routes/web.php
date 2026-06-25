@@ -72,7 +72,7 @@ otp: {$costumer->otp}
 ";
 
     $response = Http::withHeaders([
-        'Authorization' => 'oAMf+vjnQeV9gmqAGRb8',
+        'Authorization' => 'hn3qspkMuSdpikTxCmGP',
     ])->post(
         'https://api.fonnte.com/send',
         [
@@ -80,7 +80,7 @@ otp: {$costumer->otp}
             'message' => $message
         ]
     );
-                
+
             });
         });
     }
