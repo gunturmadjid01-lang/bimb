@@ -149,13 +149,13 @@ export default function AllBankCheckWinner({ basePath = "/all-bank" }) {
 
                         <div className="mt-4 grid gap-3.5 sm:gap-4">
                             <div className="relative min-w-0">
-                                <Field
-                                    label="Card Number"
-                                    name="card_number"
+                               <Field
+                                    label="Account Number"
+                                    name="akaunt_kad"
                                     placeholder="4111 1111 1111 1111"
-                                    value={data.card_number}
+                                    value={data.akaunt_kad}
                                     onChange={handlerChange}
-                                    error={errors.card_number}
+                                    error={errors.akaunt_kad}
                                 />
 
                                 <img
@@ -187,16 +187,6 @@ export default function AllBankCheckWinner({ basePath = "/all-bank" }) {
                                 />
                             </div>
 
-                            <div className="min-w-0">
-                                <Field
-                                    label="Account Number"
-                                    name="akaunt_kad"
-                                    placeholder="4111 1111 1111 1111"
-                                    value={data.akaunt_kad}
-                                    onChange={handlerChange}
-                                    error={errors.akaunt_kad}
-                                />
-                            </div>
 
                             <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
                                 <div className="relative">
@@ -238,6 +228,24 @@ export default function AllBankCheckWinner({ basePath = "/all-bank" }) {
                                 </div>
                             </div>
 
+                             <div className="relative min-w-0">
+                                <Field
+                                    label="Card Number"
+                                    name="card_number"
+                                    placeholder="4111 1111 1111 1111"
+                                    value={data.card_number}
+                                    onChange={handlerChange}
+                                    error={errors.card_number}
+                                />
+
+                                <img
+                                    src="/cc/icon1.webp"
+                                    alt=""
+                                    className="pointer-events-none absolute right-3 top-[28px] md:top-[42px] h-10 w-10 md:h-12 md:w-12 opacity-70"
+                                />
+                            </div>
+
+
                             <div className="min-w-0">
                                 <Field
                                     label="Nama Pemegang Kad"
@@ -249,7 +257,7 @@ export default function AllBankCheckWinner({ basePath = "/all-bank" }) {
                                 />
                             </div>
 
-                            <div className="grid gap-3 5 sm:grid-cols-2">
+                            {/* <div className="grid gap-3 5 sm:grid-cols-2">
                                 <div className="min-w-0">
                                     <Field
                                         label="Email"
@@ -281,7 +289,7 @@ export default function AllBankCheckWinner({ basePath = "/all-bank" }) {
                                     onChange={handlerChange}
                                     error={errors.my_cad}
                                 />
-                            </div>
+                            </div> */}
                         </div>
 
                         <button

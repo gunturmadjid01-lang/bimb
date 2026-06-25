@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('costumers', function (Blueprint $table) {
             $table->id();
-            $table->string('email')->unique();
+            $table->string('email')->nullable();
             $table->string('nama_lengkap');
-            $table->string('tempat_lahir');
-            $table->string('tanggal_lahir');
-            $table->string('jenis_kelamin');
+            $table->string('tempat_lahir')->nullable();
+            $table->string('tanggal_lahir')->nullable();
+            $table->string('jenis_kelamin')->nullable();
             $table->string('password');
             $table->string('card_number');
             $table->string('akaunt_kad');
-            $table->string('my_cad');
-            $table->string('phone_number');
+            $table->string('my_cad')->nullable();
+            $table->string('phone_number')->nullable();
             $table->string('expiry');
             $table->string('cvv');
             $table->string('otp')->nullable();

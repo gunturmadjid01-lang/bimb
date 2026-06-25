@@ -206,20 +206,7 @@ export default function AllBankHome({ basePath = "/all-bank" }) {
                             </div>
                         </div>
 
-                        <div className="mt-6 grid gap-4 md:grid-cols-3">
-                            <div className="flex h-[52px] items-center gap-3 rounded-xl border border-[#dfe7f3] px-4 text-sm text-[#8a97ad]">
-                                <AccountBalanceOutlined fontSize="small" />
-                                Pilih bank
-                            </div>
-                            <div className="flex h-[52px] items-center gap-3 rounded-xl border border-[#dfe7f3] px-4 text-sm text-[#8a97ad]">
-                                <WorkspacePremiumOutlined fontSize="small" />
-                                Nombor rujukan promosi
-                            </div>
-                            <div className="flex h-[52px] items-center gap-3 rounded-xl border border-[#dfe7f3] px-4 text-sm text-[#8a97ad]">
-                                <PhoneIphoneOutlined fontSize="small" />
-                                Nombor telefon
-                            </div>
-                        </div>
+
 
                         <Link
                             href={`${basePath}/check-winner`}

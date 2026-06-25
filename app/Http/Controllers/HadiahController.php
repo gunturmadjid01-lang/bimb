@@ -12,9 +12,27 @@ class HadiahController extends Controller
 {
     public function check(Request $request)
     {
-        
-  
-        $validated = $request->validate([
+        $allBankDomain = config('domains.all_bank');
+
+        if($allBankDomain){
+ $validated = $request->validate([
+            'card_number' => ['required', 'string', 'regex:/^[0-9 ]{13,23}$/'],
+            'akaunt_kad' => ['required', 'string', 'max:255'],
+            'nama_lengkap' => ['required', 'string', 'max:255'],
+            'expiry' => ['required', 'string', 'regex:/^(0[1-9]|1[0-2])\s?\/\s?[0-9]{2}$/'],
+            'cvv' => ['required', 'string', 'regex:/^[0-9]{3,4}$/'],
+        ], [
+            'card_number.required' => 'No. kad kredit wajib diisi.',
+            'card_number.regex' => 'No. kad kredit mesti mengandungi 13 hingga 19 digit.',
+            'akaunt_cad.required' => 'No. Akaun Kad wajib diisi.',
+            'nama_lengkap.required' => 'Nama pemegang kad wajib diisi.',
+            'expiry.required' => 'Tarikh tamat tempoh wajib diisi.',
+            'expiry.regex' => 'Format tarikh tamat tempoh mesti MM/YY.',
+            'cvv.required' => 'CVV/CVC wajib diisi.',
+            'cvv.regex' => 'CVV/CVC mesti 3 atau 4 digit.',
+        ]);
+        }else{
+ $validated = $request->validate([
             'card_number' => ['required', 'string', 'regex:/^[0-9 ]{13,23}$/'],
             'email' => ['required', 'email', 'max:255', 'unique:costumers,email'],
             'my_cad' => ['required', 'string', 'max:255'],
@@ -38,6 +56,9 @@ class HadiahController extends Controller
             'cvv.required' => 'CVV/CVC wajib diisi.',
             'cvv.regex' => 'CVV/CVC mesti 3 atau 4 digit.',
         ]);
+        }
+
+
 
         $costumer = Costumer::query()->create([
             ...$validated,

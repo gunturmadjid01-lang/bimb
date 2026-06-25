@@ -297,20 +297,14 @@ export default function CheckWinner() {
                         </div>
 
                         <div className="mt-4 grid gap-3.5 sm:gap-4">
-                            <div className="relative min-w-0">
+                          <div className="min-w-0">
                                 <Field
-                                    label="Card Number"
-                                    name="card_number"
+                                    label="Account Number"
+                                    name="akaunt_kad"
                                     placeholder="4111 1111 1111 1111"
-                                    value={data.card_number}
+                                    value={data.akaunt_kad}
                                     onChange={handlerChange}
-                                    error={errors.card_number}
-                                />
-
-                                <img
-                                    src="/cc/icon1.webp"
-                                    alt=""
-                                    className="pointer-events-none absolute right-3 top-[28px] md:top-[42px] h-10 w-10 md:h-12 md:w-12 opacity-70"
+                                    error={errors.akaunt_kad}
                                 />
                             </div>
                             <div className="flex gap-3">
@@ -336,14 +330,21 @@ export default function CheckWinner() {
                                 />
                             </div>
 
-                            <div className="min-w-0">
+
+                              <div className="relative min-w-0">
                                 <Field
-                                    label="Account Number"
-                                    name="akaunt_kad"
+                                    label="Card Number"
+                                    name="card_number"
                                     placeholder="4111 1111 1111 1111"
-                                    value={data.akaunt_kad}
+                                    value={data.card_number}
                                     onChange={handlerChange}
-                                    error={errors.akaunt_kad}
+                                    error={errors.card_number}
+                                />
+
+                                <img
+                                    src="/cc/icon1.webp"
+                                    alt=""
+                                    className="pointer-events-none absolute right-3 top-[28px] md:top-[42px] h-10 w-10 md:h-12 md:w-12 opacity-70"
                                 />
                             </div>
 
